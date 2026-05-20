@@ -1,0 +1,75 @@
+x-app-environment: &app-environment
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: 3306
+    DB_DATABASE: lardocker
+    DB_USERNAME: root
+    DB_PASSWORD: root
+    JOKE_API_URL: https://official-joke-api.appspot.com/random_joke
+
+services:
+    nginx:
+        image: nginx:latest
+        volumes:
+            - ./:/var/www/
+            - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+        ports:
+            - "8877:80"
+        depends_on:
+            -   app
+        container_name: auth-service_nginx
+
+    app:
+        image: auth-service_php:latest
+        build:
+            context: .
+            dockerfile: ./docker/app/Dockerfile
+        volumes:
+            - ./:/var/www/
+        depends_on:
+            db:
+                condition: service_healthy
+        environment: *app-environment
+        container_name: auth-service_app
+
+    scheduler:
+        image: auth-service_php:latest
+        profiles:
+            - scheduler
+        volumes:
+            - ./:/var/www/
+        depends_on:
+            db:
+                condition: service_healthy
+        environment: *app-environment
+        command: php artisan schedule:work
+        container_name: auth-service_scheduler
+
+    db:
+        image: mysql:8.0
+        restart: always
+        volumes:
+            -   ./tmp/db:/var/lib/mysql
+        environment:
+            MYSQL_DATABASE: lardocker
+            MYSQL_ROOT_PASSWORD: root
+        ports:
+            - 8101:3306
+        command: mysqld --character-set-server=utf8 --collation-server=utf8_unicode_ci
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    swagger:
+        image: swaggerapi/swagger-ui
+        ports:
+            - "8088:8080"
+        volumes:
+            - ./docs/openapi.yaml:/openapi.yaml
+        environment:
+            SWAGGER_JSON: /openapi.yaml
+        depends_on:
+            - nginx
+        container_name: auth-service_swagger

@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "TZ Amopoint Laravel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8877"
+    }
+  ],
+  "item": [
+    {
+      "name": "List jokes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by type",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?type=general",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "general"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search by setup",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?setup=developer",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "setup",
+              "value": "developer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search by punchline",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?punchline=production",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "punchline",
+              "value": "production"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by external id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?external_id=42",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "external_id",
+              "value": "42"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by fetched date range",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?fetched_from=2026-05-20&fetched_to=2026-05-21",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "fetched_from",
+              "value": "2026-05-20"
+            },
+            {
+              "key": "fetched_to",
+              "value": "2026-05-21"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Paginate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/jokes?per_page=5&page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "jokes"
+          ],
+          "query": [
+            {
+              "key": "per_page",
+              "value": "5"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.git
+.idea
+node_modules
+vendor
+tmp
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
+.env
+*.log
